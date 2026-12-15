@@ -5,7 +5,6 @@ import classnames from 'classnames';
 import { usePopupMount, useScrollElement } from '@kne/responsive-utils';
 import withLocale from './withLocale';
 import Footer from './Footer';
-import SimpleBar from './SimpleBar';
 import { lockParentScroll, useLockParentScroll } from './lockParentScroll';
 import style from './drawer.module.scss';
 
@@ -121,10 +120,11 @@ const DrawerOuter = ({ title, footer, footerButtons, noPadding, onClose, closabl
         />
       )}
       {title ? <div className={classnames(style['drawer-title'], 'drawer-title', 'modal-title')}>{title}</div> : null}
+      {/* 默认用原生 overflow，避免 SimpleBar 的 ResizeObserver 在关窗卸载时触发 loop 通知 */}
       {bodyScroll !== false ? (
-        <SimpleBar className={bodyClassName} style={{ height: 'var(--kne-drawer-body-height)' }}>
+        <div className={bodyClassName} style={{ height: 'var(--kne-drawer-body-height)' }}>
           {bodyInner}
-        </SimpleBar>
+        </div>
       ) : (
         <div className={classnames(bodyClassName, style['body-scroll-off'])}>{bodyInner}</div>
       )}

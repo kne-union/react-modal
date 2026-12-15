@@ -12,7 +12,7 @@
   --kne-drawer-viewport-height: var(--kne-viewport-height, 100vh);
   --kne-drawer-viewport-width: var(--kne-viewport-width, 100vw);
   --kne-drawer-title-height: 48px;
-  /* 12 top + ~32 btn + 24 bottom + 1 border-top；须与真实 footer 一致，避免 SimpleBar calc 顶裁底部 padding */
+  /* 12 top + ~32 btn + 24 bottom + 1 border-top；须与真实 footer 一致，避免 body 高度 calc 顶裁底部 padding */
   --kne-drawer-footer-height: 69px;
   --kne-drawer-viewport-gutter: 0px;
   --kne-drawer-body-padding-vertical: 48px;
@@ -160,6 +160,10 @@
   min-height: var(--kne-drawer-body-min-height);
   max-height: var(--kne-drawer-body-max-height);
   height: var(--kne-drawer-body-height);
+  /* 原生滚动，避免 SimpleBar ResizeObserver 在关闭时触发 loop 通知 */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   box-sizing: border-box;
 
   &.body-scroll-off {
