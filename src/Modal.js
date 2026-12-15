@@ -5,7 +5,6 @@ import classnames from 'classnames';
 import { usePopupMount, useScrollElement, hoistOutOfModalRoot } from '@kne/responsive-utils';
 import withLocale from './withLocale';
 import Footer from './Footer';
-import SimpleBar from './SimpleBar';
 import { useLockParentScroll } from './lockParentScroll';
 import { ModalLayerProvider } from './ModalLayerContext';
 import style from './style.module.scss';
@@ -128,10 +127,11 @@ const ModalOuter = ({ title, footer, footerButtons, noPadding, onClose, closable
         />
       )}
       {title ? <div className={classnames(style['modal-title'], 'modal-title')}>{title}</div> : null}
+      {/* 默认用原生 overflow，避免 SimpleBar 的 ResizeObserver 在关窗卸载时触发 loop 通知 */}
       {bodyScroll !== false ? (
-        <SimpleBar className={bodyClassName} style={bodyStyle}>
+        <div className={bodyClassName} style={bodyStyle}>
           {bodyInner}
-        </SimpleBar>
+        </div>
       ) : (
         <div className={classnames(bodyClassName, style['body-scroll-off'])} style={bodyStyle}>
           {bodyInner}

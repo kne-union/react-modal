@@ -129,8 +129,11 @@
   flex: 1 1 auto;
   min-height: var(--kne-modal-body-min-height);
   max-height: var(--kne-modal-body-max-height);
-  /* 默认跟内容；超出由 max-height + SimpleBar 滚动。bodyScroll=false 见下方写死满高 */
+  /* 默认跟内容；超出由 max-height + 原生 overflow 滚动（不用 SimpleBar，避免 RO loop）。bodyScroll=false 见下方 */
   height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   box-sizing: border-box;
 
   &.body-scroll-off {
